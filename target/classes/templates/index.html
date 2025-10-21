@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org/">
+<header>
+    <meta charset="UTF-8">
+    <title>Calulatorus</title>
+</header>
+<body>
+    <h1>Enter your expression...</h1>
+    <form th:action="@{/sendExpression}" id="MathExpressionForm" method="post">
+       <input type="text" id="math-expression-input" name="expression"
+              th:value="${result != null} ? ${expression} : '2+5*3'" required />
+        <input type="submit" value="="/>
+    </form>
+    <p th:if="${result}" th:text="${expression + ' = ' + result}" ></p>
+    <p th:if="${errorMessage}" th:text="${errorMessage}"></p>
+</body>
+</html>
